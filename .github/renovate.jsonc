@@ -1,0 +1,49 @@
+// JSON Configuration for the Renovate bot.
+{
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    // Write commit messages with proper capitalization.
+    "commitMessageLowerCase": "never",
+    // Extend the recommended configuration.
+    "extends": ["config:recommended", ":disableDependencyDashboard"],
+    // Run lock file maintenance daily overnight (UTC).
+    "lockFileMaintenance": { "enabled": true, "schedule": ["* 0-3 * * *"] },
+    // Don't immediately update to new releases.
+    "minimumReleaseAge": "3 days",
+    // Configure rules for matching packages.
+    "packageRules": [
+        {
+            "description": "Group ESLint-related dependencies into one PR.",
+            "groupName": "ESLint",
+            "matchPackageNames": [
+                "@eslint/js",
+                "/^@stylistic\\//",
+                "eslint",
+                "/^eslint-(config|plugin)-/",
+                "globals",
+                "typescript-eslint",
+            ],
+        },
+        {
+            "description": "Group Prettier-related dependencies into one PR.",
+            "groupName": "Prettier",
+            "matchPackageNames": ["prettier", "/^prettier-plugin-/"],
+        },
+        {
+            "description": "Group React-related dependencies into one PR.",
+            "groupName": "React",
+            "matchPackageNames": ["react", "react-dom", "/^@types\\/react/"],
+        },
+        {
+            "description": "Group Tailwind-related dependencies into one PR.",
+            "groupName": "Tailwind",
+            "matchPackageNames": ["tailwindcss", "/^@tailwindcss\\//"],
+        },
+        {
+            "description": "Group Vite-related dependencies into one PR.",
+            "groupName": "Vite",
+            "matchPackageNames": ["vite", "/^@vitejs\\//"],
+        },
+    ],
+    // Force semantic prefixes on commits (`chore`, `feat`, ...).
+    "semanticCommits": "enabled",
+}
