@@ -5,10 +5,13 @@
         "esModuleInterop": true,
         "forceConsistentCasingInFileNames": true,
         "moduleResolution": "bundler",
+        "noEmit": true,
         "resolveJsonModule": true,
         "rewriteRelativeImportExtensions": true,
         "skipLibCheck": true,
         "sourceMap": true,
         "strict": true
-    }
+    },
+    "exclude": ["dist", "node_modules"],
+    "include": ["src"]
 }
