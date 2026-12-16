@@ -1,0 +1,53 @@
+# GitHub action for verification of `eden-ui-library`.
+name: Deployment Pipeline
+
+# ===== Triggering =============================================================
+
+# Stop newer runs from starting if an older run is still in progress.
+concurrency:
+    group: deployment-${{ github.ref }}
+    cancel-in-progress: true
+
+on:
+    # Allow building and evaluating configurations on pull requests.
+    pull_request:
+
+    # Enforce all changes to `master` to be verified by this pipeline.
+    push:
+        branches:
+            - master
+
+    # Allow manual triggering of the pipeline for testing and debugging.
+    workflow_dispatch:
+
+# ===== Job Definitions ========================================================
+
+jobs:
+    # ----- Lint & Build Package -----------------------------------------------
+
+    Lint-and-Build-Package:
+        permissions:
+            contents: read
+
+        runs-on: ubuntu-latest
+
+        steps:
+            - uses: actions/checkout@v7
+
+            - name: Set Up Node
+              uses: actions/setup-node@v7
+              with:
+                  cache: npm
+                  node-version: 26
+
+            - name: Install Dependencies
+              run: npm ci
+
+            - name: Check Formatting And Linting
+              run: npm run lint
+
+            - name: Check Types
+              run: npx tsc
+
+            - name: Build Package
+              run: npm run build
