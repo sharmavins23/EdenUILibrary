@@ -1,0 +1,9 @@
+# Build files
+node_modules
+
+# Documentation/scratchwork
+scratch
+
+# Editor configuration files
+.git
+.vscode
