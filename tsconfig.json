@@ -4,14 +4,21 @@
         "checkJs": true,
         "esModuleInterop": true,
         "forceConsistentCasingInFileNames": true,
+        "lib": ["DOM", "DOM.Iterable", "ESNext"],
         "moduleResolution": "bundler",
         "noEmit": true,
         "resolveJsonModule": true,
         "rewriteRelativeImportExtensions": true,
         "skipLibCheck": true,
         "sourceMap": true,
-        "strict": true
+        "strict": true,
+        "target": "esnext"
     },
     "exclude": ["dist", "node_modules"],
-    "include": ["src"]
+    "include": [
+        "eslint.config.ts",
+        "prettier.config.ts",
+        "src",
+        "vite.config.ts"
+    ]
 }
