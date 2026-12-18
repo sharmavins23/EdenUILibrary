@@ -5,6 +5,7 @@
         "@stylistic/eslint-plugin": "^6.1.0",
         "@tailwindcss/vite": "^4.3.5",
         "@types/node": "^26.6.12",
+        "@types/react": "^19.3.4",
         "@vitejs/plugin-react": "^6.3.1",
         "eslint": "^10.17.0",
         "eslint-config-prettier": "^10.2.0",
@@ -24,6 +25,7 @@
         "build": "vite build",
         "dev": "vite dev",
         "format": "prettier --write . && eslint . --fix",
+        "ladle": "ladle serve",
         "lint": "prettier --check . && eslint ."
     },
     "type": "module",

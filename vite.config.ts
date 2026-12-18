@@ -3,10 +3,23 @@ import react from "@vitejs/plugin-react";
 import { glob } from "fs/promises";
 import { defineConfig, UserConfig } from "vite";
 
+// ===== Definition ============================================================
+
+/**
+ * Configuration defined for Vite packaging into `/dist/`.
+ */
 export default defineConfig(async (): Promise<UserConfig> => {
+    // Get all filepaths for code files.
     const codeFilePaths: string[] = await Array.fromAsync(
-        glob("src/**/*.{ts,tsx}"),
+        glob([
+            // Pull all code files.
+            "src/**/*.{ts,tsx}",
+            // Exclude any Ladle stories.
+            "!src/**/*.stories.{ts,tsx}",
+        ]),
     );
+
+    const isLadle: boolean = Boolean(process.env.VITE_LADLE_APP_ID);
 
     return {
         build: {
@@ -16,6 +29,7 @@ export default defineConfig(async (): Promise<UserConfig> => {
                 output: { preserveModules: true, preserveModulesRoot: "src" },
             },
         },
-        plugins: [react(), tailwindcss()],
+        plugins: isLadle ? [tailwindcss()] : [react(), tailwindcss()],
+        resolve: { tsconfigPaths: true },
     };
 });

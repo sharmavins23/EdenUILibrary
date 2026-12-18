@@ -2,8 +2,14 @@
     "compilerOptions": {
         "allowJs": true,
         "checkJs": true,
+        "paths": {
+            "@components/*": ["./src/components/*"],
+            "@models/*": ["./src/models/*"],
+            "@stories/*": ["./src/stories/*"]
+        },
         "esModuleInterop": true,
         "forceConsistentCasingInFileNames": true,
+        "jsx": "react-jsx",
         "lib": ["DOM", "DOM.Iterable", "ESNext"],
         "moduleResolution": "bundler",
         "noEmit": true,

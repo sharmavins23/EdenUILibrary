@@ -1,6 +1,6 @@
 import type { Config } from "prettier";
 
-// ===== Constant Definitions ==================================================
+// ===== Definition ============================================================
 
 /**
  * Defines configurations for Prettier.

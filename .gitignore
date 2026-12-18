@@ -1,4 +1,6 @@
 # Build files
+build
+dist
 node_modules
 
 # Documentation/scratchwork
