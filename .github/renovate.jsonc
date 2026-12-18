@@ -18,11 +18,11 @@
             "groupName": "ESLint",
             "matchPackageNames": [
                 "@eslint/js",
-                "/^@stylistic\\//",
                 "eslint",
-                "/^eslint-(config|plugin)-/",
                 "globals",
                 "typescript-eslint",
+                "/^@stylistic\\//",
+                "/^eslint-(config|plugin)-/",
             ],
         },
         {
