@@ -1,6 +1,8 @@
 // JSON Configuration for the Renovate bot.
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    // Automatically merge changes.
+    "automerge": true,
     // Write commit messages with proper capitalization.
     "commitMessageLowerCase": "never",
     // Extend the recommended configuration.
